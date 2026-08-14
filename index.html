@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff9ef">
+  <title>祝龙哥生日快乐</title>
+  <style>
+    :root {
+      --paper: #fff9ef;
+      --ink: #2d2a32;
+      --coral: #f25f5c;
+      --teal: #247b7b;
+      --yellow: #ffd166;
+      --pink: #ff9fb2;
+      --green: #76b041;
+      --cake: #f8c8a0;
+      --cake-side: #e5a875;
+      --cream: #fffdf6;
+      --shadow: rgba(45, 42, 50, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background-color: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      min-height: 100svh;
+      width: 100%;
+      max-width: 100vw;
+      padding: clamp(28px, 6vh, 70px) 20px 32px;
+      overflow: hidden;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -2;
+      width: min(42vw, 520px);
+      height: min(42vw, 520px);
+      border-radius: 50%;
+      content: "";
+      opacity: 0.1;
+    }
+
+    .page::before {
+      top: -24vw;
+      left: -12vw;
+      background: var(--coral);
+    }
+
+    .page::after {
+      right: -18vw;
+      bottom: -25vw;
+      background: var(--teal);
+    }
+
+    .stripe {
+      position: fixed;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 9px;
+      background: linear-gradient(
+        90deg,
+        var(--coral) 0 20%,
+        var(--yellow) 20% 40%,
+        var(--teal) 40% 60%,
+        var(--pink) 60% 80%,
+        var(--green) 80% 100%
+      );
+    }
+
+    .content {
+      display: grid;
+      justify-items: center;
+      width: min(100%, 760px);
+      max-width: 100%;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font-size: clamp(13px, 2vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      font-size: clamp(48px, 10vw, 92px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    h1 span {
+      color: var(--coral);
+    }
+
+    .mobile-break {
+      display: none;
+    }
+
+    .wish {
+      width: min(100%, 580px);
+      max-width: 580px;
+      margin: 18px 0 8px;
+      color: #655f69;
+      font-size: clamp(16px, 2.6vw, 20px);
+      line-height: 1.8;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    .cake-stage {
+      position: relative;
+      display: grid;
+      place-items: end center;
+      width: min(92vw, 470px);
+      height: clamp(270px, 44vw, 345px);
+      margin-top: 4px;
+    }
+
+    .spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      animation: twinkle 1.8s ease-in-out infinite;
+    }
+
+    .spark.one { top: 29%; left: 16%; }
+    .spark.two { top: 18%; right: 15%; width: 11px; height: 11px; background: var(--pink); animation-delay: 0.5s; }
+    .spark.three { top: 49%; right: 5%; width: 7px; height: 7px; background: var(--teal); animation-delay: 0.9s; }
+
+    .cake {
+      position: relative;
+      width: clamp(240px, 57vw, 330px);
+      height: 230px;
+      filter: drop-shadow(0 18px 16px var(--shadow));
+      animation: arrive 0.75s cubic-bezier(0.18, 0.75, 0.25, 1.25) both;
+    }
+
+    .cake-stage.is-hidden {
+      display: none;
+    }
+
+    .cake-stage.revealed {
+      animation: reveal-cake 0.8s cubic-bezier(0.18, 0.75, 0.25, 1.25) both;
+    }
+
+    .plate {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 112%;
+      height: 25px;
+      border: 4px solid var(--teal);
+      border-radius: 50%;
+      background: #d8eeee;
+      transform: translateX(-50%);
+    }
+
+    .cake-body {
+      position: absolute;
+      bottom: 19px;
+      left: 0;
+      width: 100%;
+      height: 142px;
+      border: 4px solid var(--ink);
+      border-radius: 10px 10px 28px 28px;
+      background: var(--cake);
+      box-shadow: inset 0 -26px 0 var(--cake-side);
+      overflow: hidden;
+    }
+
+    .icing {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: -2%;
+      width: 104%;
+      height: 47px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--cream);
+    }
+
+    .icing::before,
+    .icing::after {
+      position: absolute;
+      top: 30px;
+      width: 42px;
+      height: 35px;
+      border: 4px solid var(--ink);
+      border-top: 0;
+      border-radius: 0 0 22px 22px;
+      background: var(--cream);
+      content: "";
+    }
+
+    .icing::before { left: 21%; }
+    .icing::after { right: 20%; height: 24px; }
+
+    .cake-dots {
+      position: absolute;
+      z-index: 1;
+      right: 28px;
+      bottom: 30px;
+      width: 15px;
+      height: 15px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: -58px 10px 0 -3px var(--yellow), -118px -2px 0 -3px var(--teal), -180px 12px 0 -3px var(--pink), -234px -3px 0 -3px var(--green);
+    }
+
+    .candle-button {
+      position: absolute;
+      z-index: 4;
+      top: 10px;
+      left: 50%;
+      width: 82px;
+      height: 92px;
+      padding: 0;
+      border: 0;
+      outline-offset: 7px;
+      background: transparent;
+      cursor: pointer;
+      transform: translateX(-50%);
+      touch-action: manipulation;
+    }
+
+    .candle-stick {
+      position: absolute;
+      right: 29px;
+      bottom: 0;
+      width: 24px;
+      height: 65px;
+      border: 3px solid var(--ink);
+      border-radius: 4px 4px 0 0;
+      background: repeating-linear-gradient(135deg, var(--pink) 0 9px, var(--cream) 9px 17px);
+    }
+
+    .flame {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 25px;
+      height: 34px;
+      border: 3px solid var(--ink);
+      border-radius: 52% 48% 48% 52% / 68% 68% 32% 32%;
+      background: var(--yellow);
+      transform: translateX(-50%) rotate(4deg);
+      transform-origin: 50% 100%;
+      animation: flicker 0.7s ease-in-out infinite alternate;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border: 3px solid #817a84;
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      opacity: 0;
+      transform: translateX(-50%);
+    }
+
+    .candle-button.out .flame {
+      opacity: 0;
+      transform: translateX(-50%) translateY(12px) scale(0.2);
+      animation: none;
+    }
+
+    .candle-button.out .smoke {
+      animation: smoke 1.8s ease-out;
+    }
+
+    .hint {
+      margin: 3px 0 18px;
+      color: #777078;
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    .hint[hidden],
+    .action[hidden],
+    .signature[hidden] {
+      display: none;
+    }
+
+    .action:disabled {
+      cursor: wait;
+      opacity: 0.64;
+      transform: none;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      color: #fff;
+      background: var(--coral);
+      box-shadow: 5px 5px 0 var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+      touch-action: manipulation;
+    }
+
+    .action:hover {
+      background: #de4947;
+      transform: translate(-1px, -1px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .action:active {
+      transform: translate(4px, 4px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .action:focus-visible,
+    .candle-button:focus-visible {
+      outline: 3px solid var(--teal);
+    }
+
+    .signature {
+      width: min(100%, 580px);
+      max-width: 100%;
+      margin: 22px 0 0;
+      color: var(--teal);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #confetti {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .wish-pop {
+      position: fixed;
+      z-index: 12;
+      max-width: min(220px, 70vw);
+      padding: 9px 13px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      color: var(--ink);
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: wish-pop 1.35s ease-out forwards;
+    }
+
+    .cake.bounce {
+      animation: cake-bounce 0.48s ease-out;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes reveal-cake {
+      from { opacity: 0; transform: translateY(38px) scale(0.88); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) rotate(-5deg) scale(0.96); }
+      to { transform: translateX(-50%) rotate(6deg) scale(1.04); }
+    }
+
+    @keyframes smoke {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.5); }
+      18% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(-35%, -42px) scale(1.8) rotate(35deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    @keyframes wish-pop {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.65) rotate(-3deg); }
+      18% { opacity: 1; transform: translate(-50%, -55%) scale(1.05) rotate(2deg); }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -150%) scale(0.95) rotate(-2deg); }
+    }
+
+    @keyframes cake-bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      42% { transform: translateY(-9px) scale(1.025, 0.975); }
+      72% { transform: translateY(2px) scale(0.99, 1.01); }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding-top: 36px;
+      }
+
+      h1 {
+        font-size: clamp(34px, 10vw, 46px);
+      }
+
+      .mobile-break {
+        display: block;
+      }
+
+      .cake-stage {
+        height: 286px;
+      }
+
+      .cake {
+        transform-origin: bottom center;
+      }
+
+      .wish br {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stripe" aria-hidden="true"></div>
+  <main class="page">
+    <section class="content" aria-labelledby="birthday-title">
+      <p class="eyebrow">TO LONG GE · WITH BEST WISHES</p>
+      <h1 id="birthday-title">祝龙哥<br class="mobile-break"><span>生日快乐！</span></h1>
+      <p class="wish" id="message" aria-live="polite">愿今天的快乐，先从这一句祝福开始。</p>
+
+      <div class="cake-stage is-hidden" id="cake-stage" aria-label="生日蛋糕插画">
+        <i class="spark one" aria-hidden="true"></i>
+        <i class="spark two" aria-hidden="true"></i>
+        <i class="spark three" aria-hidden="true"></i>
+
+        <div class="cake">
+          <div class="plate"></div>
+          <div class="cake-body">
+            <div class="icing"></div>
+            <div class="cake-dots"></div>
+          </div>
+          <button class="candle-button" id="candle" type="button" aria-label="点击吹灭蜡烛">
+            <span class="smoke" aria-hidden="true"></span>
+            <span class="flame" aria-hidden="true"></span>
+            <span class="candle-stick" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="hint" id="hint" hidden>愿你所愿，皆能如期抵达</p>
+      <button class="action" id="celebrate" type="button">打开第一句祝福</button>
+      <p class="signature" id="signature" hidden>Happy Birthday · 探索不止，答案终会抵达</p>
+    </section>
+  </main>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      const celebrateButton = document.getElementById('celebrate');
+      const candle = document.getElementById('candle');
+      const cake = document.querySelector('.cake');
+      const hint = document.getElementById('hint');
+      const message = document.getElementById('message');
+      const cakeStage = document.getElementById('cake-stage');
+      const signature = document.getElementById('signature');
+      const colors = ['#f25f5c', '#247b7b', '#ffd166', '#ff9fb2', '#76b041', '#2d2a32'];
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const messages = [
+        '身在物理求索之路，愿实验少出 bug，数据贴合预期，所有难题皆有解。',
+        '仰望星河，愿前路始终明朗，论文里的每个变量都找到答案，脚下的每一步都走得坚定。',
+        '祝龙哥生日快乐！愿你早日奔赴理想中的学术答案，也愿新的一岁有惊喜、有收获，有很多值得庆祝的时刻！🎂'
+      ];
+      let pieces = [];
+      let animationFrame = 0;
+      let audioContext;
+      let messageIndex = 0;
+      let isTyping = false;
+      const shortWishes = ['好运加载中', '快乐加倍', '愿望成真', '平安喜乐', '闪闪发光', '万事顺意'];
+
+      function resizeCanvas() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * ratio);
+        canvas.height = Math.floor(window.innerHeight * ratio);
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function createConfetti(amount = 130) {
+        const originX = window.innerWidth / 2;
+        const originY = Math.min(window.innerHeight * 0.68, window.innerHeight - 100);
+
+        pieces = Array.from({ length: amount }, () => ({
+          x: originX + (Math.random() - 0.5) * 80,
+          y: originY + (Math.random() - 0.5) * 30,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 13 - 5,
+          gravity: 0.2 + Math.random() * 0.1,
+          drag: 0.985,
+          width: 5 + Math.random() * 7,
+          height: 3 + Math.random() * 5,
+          angle: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 0.3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        }));
+
+        cancelAnimationFrame(animationFrame);
+        drawConfetti();
+      }
+
+      function drawConfetti() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let active = false;
+
+        pieces.forEach((piece) => {
+          piece.vx *= piece.drag;
+          piece.vy += piece.gravity;
+          piece.x += piece.vx;
+          piece.y += piece.vy;
+          piece.angle += piece.spin;
+          piece.life -= 0.005;
+
+          if (piece.life > 0 && piece.y < window.innerHeight + 30) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(piece.life, 0);
+            ctx.translate(piece.x, piece.y);
+            ctx.rotate(piece.angle);
+            ctx.fillStyle = piece.color;
+            ctx.fillRect(-piece.width / 2, -piece.height / 2, piece.width, piece.height);
+            ctx.restore();
+          }
+        });
+
+        if (active) {
+          animationFrame = requestAnimationFrame(drawConfetti);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      function playBirthdayTune() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        audioContext = audioContext || new AudioContext();
+        const notes = [
+          ['G4', 0.22], ['G4', 0.12], ['A4', 0.34], ['G4', 0.34], ['C5', 0.34], ['B4', 0.65],
+          ['G4', 0.22], ['G4', 0.12], ['A4', 0.34], ['G4', 0.34], ['D5', 0.34], ['C5', 0.65]
+        ];
+        const frequencies = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33 };
+        let start = audioContext.currentTime + 0.05;
+
+        notes.forEach(([note, duration]) => {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          oscillator.type = 'triangle';
+          oscillator.frequency.value = frequencies[note];
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.13, start + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          oscillator.connect(gain);
+          gain.connect(audioContext.destination);
+          oscillator.start(start);
+          oscillator.stop(start + duration + 0.04);
+          start += duration + 0.045;
+        });
+      }
+
+      function typeMessage(text, onComplete) {
+        isTyping = true;
+        celebrateButton.hidden = true;
+        celebrateButton.disabled = true;
+        message.textContent = '';
+        const characters = Array.from(text);
+        let position = 0;
+
+        const revealCharacter = () => {
+          message.textContent += characters[position];
+          position += 1;
+          if (position < characters.length) {
+            window.setTimeout(revealCharacter, 38);
+            return;
+          }
+          isTyping = false;
+          window.setTimeout(onComplete, 280);
+        };
+
+        revealCharacter();
+      }
+
+      function revealCake() {
+        cakeStage.classList.remove('is-hidden');
+        cakeStage.classList.add('revealed');
+        hint.hidden = false;
+        signature.hidden = false;
+        celebrateButton.hidden = true;
+        if (!prefersReducedMotion.matches) createConfetti(160);
+        playBirthdayTune();
+      }
+
+      function revealNextMessage() {
+        if (isTyping || messageIndex >= messages.length) return;
+        const currentMessage = messages[messageIndex];
+        typeMessage(currentMessage, () => {
+          messageIndex += 1;
+          if (messageIndex < messages.length) {
+            celebrateButton.textContent = `打开第${messageIndex + 1}句祝福`;
+            celebrateButton.disabled = false;
+            celebrateButton.hidden = false;
+          } else {
+            revealCake();
+          }
+        });
+      }
+
+      function popWish(x, y) {
+        const pop = document.createElement('span');
+        pop.className = 'wish-pop';
+        pop.textContent = shortWishes[Math.floor(Math.random() * shortWishes.length)];
+        pop.style.left = `${Math.min(Math.max(x, 75), window.innerWidth - 75)}px`;
+        pop.style.top = `${Math.min(Math.max(y, 60), window.innerHeight - 60)}px`;
+        document.body.appendChild(pop);
+        window.setTimeout(() => pop.remove(), 1400);
+      }
+
+      function bounceCake() {
+        cake.classList.remove('bounce');
+        void cake.offsetWidth;
+        cake.classList.add('bounce');
+      }
+
+      candle.addEventListener('click', () => {
+        const isOut = candle.classList.toggle('out');
+        candle.setAttribute('aria-label', isOut ? '点击重新点亮蜡烛' : '点击吹灭蜡烛');
+        hint.textContent = isOut ? '愿望已被悄悄收藏，祝你如愿以偿' : '愿你所愿，皆能如期抵达';
+        if (isOut && !prefersReducedMotion.matches) createConfetti(90);
+        bounceCake();
+      });
+
+      celebrateButton.addEventListener('click', revealNextMessage);
+      document.addEventListener('pointerdown', (event) => {
+        if (event.target.closest('button')) return;
+        popWish(event.clientX, event.clientY);
+        if (event.target.closest('.cake')) bounceCake();
+      });
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      resizeCanvas();
+
+    })();
+  </script>
+</body>
+</html>
